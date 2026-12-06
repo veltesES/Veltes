@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veltes — Talents &amp; Executive Search</title>
+<meta name="description" content="Кадровое агентство Veltes: закрытие управленческих и сложных вакансий, профайлинг, психологические тестирования. 500+ закрытых вакансий, гарантия 6 месяцев.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230c0c0e'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='bold' text-anchor='middle' fill='%23d81e2c'%3EV%3C/text%3E%3Crect x='14' y='50' width='36' height='4' fill='%23d81e2c'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --black:#0c0c0e; --panel:#141417; --line:#26262b;
+    --white:#f5f5f7; --muted:#9a9aa5;
+    --red:#d81e2c; --red-dark:#a6121e;
+    --radius:4px; --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;
+       position:relative;overflow-x:hidden}
+
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(620px 380px at 85% 8%, rgba(216,30,44,.13), transparent 70%),
+      radial-gradient(520px 420px at 5% 62%, rgba(216,30,44,.08), transparent 72%),
+      linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px) 0 0/58px 58px,
+      linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px) 0 0/58px 58px;
+  }
+  .decor{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .decor svg{position:absolute;opacity:.07}
+  .d1{top:7%;left:3%;width:150px;transform:rotate(-7deg)}
+  .d2{top:28%;right:4%;width:130px;transform:rotate(8deg)}
+  .d3{top:52%;left:7%;width:120px;transform:rotate(5deg)}
+  .d4{top:74%;right:8%;width:160px;transform:rotate(-6deg)}
+  .d5{top:40%;left:46%;width:190px;opacity:.04}
+  main,header,footer{position:relative;z-index:1}
+
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .accent{color:var(--red)}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(12,12,14,.92);
+         backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:16px}
+  .logo{display:block;line-height:1.05}
+  .logo .word{font-size:24px;font-weight:800;letter-spacing:4px;text-transform:uppercase}
+  .logo .sub{display:block;font-size:9.5px;letter-spacing:1.6px;color:var(--red);
+             text-transform:uppercase;margin-top:5px;white-space:nowrap}
+  .nav ul{display:flex;gap:24px;list-style:none;font-size:15px}
+  .nav ul a{color:var(--muted);transition:color .2s}
+  .nav ul a:hover{color:var(--white)}
+  .burger{display:none;background:none;border:0;color:var(--white);font-size:25px;cursor:pointer}
+
+  .btn{display:inline-block;padding:14px 30px;background:var(--red);color:#fff;
+       font-weight:600;font-size:15px;border:1px solid var(--red);border-radius:var(--radius);
+       cursor:pointer;transition:background .2s,transform .15s;font-family:inherit}
+  .btn:hover{background:var(--red-dark);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--white)}
+  .btn.ghost:hover{border-color:var(--red)}
+  .btn.sm{padding:10px 20px;font-size:14px}
+
+  .hero{padding:104px 0 88px;border-bottom:1px solid var(--line)}
+  .tag{display:inline-block;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;
+       color:var(--red);border:1px solid var(--red);padding:6px 14px;border-radius:999px;margin-bottom:24px}
+  .hero h1{font-size:clamp(32px,5.4vw,58px);line-height:1.1;font-weight:800;letter-spacing:-1px;max-width:900px}
+  .hero h1 span{color:var(--red)}
+  .hero p{color:var(--muted);max-width:640px;margin:22px 0 34px;font-size:17px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+         gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+  .stat{background:rgba(12,12,14,.9);padding:30px 22px}
+  .stat b{display:block;font-size:30px;color:var(--red);font-weight:800}
+  .stat span{color:var(--muted);font-size:14px}
+
+  section{padding:84px 0}
+  .head{max-width:720px;margin-bottom:44px}
+  h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-.5px;margin-bottom:14px}
+  h2::after{content:"";display:block;width:54px;height:3px;background:var(--red);margin-top:16px}
+  .lead{color:var(--muted);font-size:17px}
+  .subhead{font-size:13px;letter-spacing:2.4px;text-transform:uppercase;color:var(--red);
+           font-weight:700;margin:0 0 20px;padding-top:6px}
+
+  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{background:rgba(20,20,23,.92);border:1px solid var(--line);border-radius:var(--radius);
+        padding:30px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--red);transform:translateY(-4px)}
+  .card .num{font-size:13px;letter-spacing:2px;color:var(--red);font-weight:700;margin-bottom:12px}
+  .card h3{font-size:20px;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15px}
+
+  .guarantee{background:linear-gradient(90deg,rgba(216,30,44,.14),rgba(20,20,23,.92) 60%);
+             border:1px solid var(--red);border-radius:var(--radius);padding:34px;
+             display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+  .guarantee .big{font-size:44px;font-weight:800;color:var(--red);line-height:1}
+  .guarantee h3{font-size:22px;margin-bottom:8px}
+  .guarantee p{color:var(--muted);font-size:15px;max-width:620px}
+
+  .case{background:rgba(20,20,23,.92);border:1px solid var(--line);border-left:3px solid var(--red);
+        border-radius:var(--radius);padding:28px;transition:transform .2s}
+  .case:hover{transform:translateY(-4px)}
+  .case .role{font-size:19px;font-weight:700;margin-bottom:6px}
+  .case .sector{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+  .case p{color:var(--muted);font-size:15px;margin-bottom:16px}
+  .case .meta{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+  .case .meta div span{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+  .case .meta div b{color:var(--white);font-size:15px}
+
+  .review{background:rgba(20,20,23,.92);border:1px solid var(--line);border-radius:var(--radius);
+          padding:28px;display:flex;flex-direction:column}
+  .review .quote{color:var(--white);font-size:15.5px;font-style:italic;
+                 border-left:2px solid var(--red);padding-left:18px;margin-bottom:18px;flex:1}
+  .review .res{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+  .review .res b{color:var(--red);display:block;font-size:11px;letter-spacing:1.4px;
+                 text-transform:uppercase;margin-bottom:5px}
+
+  .founder{background:rgba(20,20,23,.94);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .fgrid{display:grid;grid-template-columns:.9fr 1.3fr;gap:48px;align-items:center}
+  .photo{position:relative}
+  .photo img{width:100%;display:block;border-radius:var(--radius);
+             border:1px solid var(--line);filter:grayscale(.08) contrast(1.03)}
+  .photo::after{content:"";position:absolute;left:-14px;bottom:-14px;width:120px;height:120px;
+                border-left:4px solid var(--red);border-bottom:4px solid var(--red);border-radius:2px}
+  .fname{font-size:27px;font-weight:800;margin-bottom:6px}
+  .frole{color:var(--red);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px}
+  .ftags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .ftags li{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+  .fquote{border-left:2px solid var(--red);padding-left:22px;color:var(--muted);font-size:18px;font-style:italic;margin-top:24px}
+
+  .price-card{background:rgba(20,20,23,.92);border:1px solid var(--line);padding:34px;border-radius:var(--radius)}
+  .price-card.main{border-color:var(--red);
+       background:linear-gradient(180deg,rgba(216,30,44,.12),transparent 60%),rgba(20,20,23,.92)}
+  .price-card h3{font-size:21px;margin-bottom:14px}
+  .price{font-size:34px;font-weight:800}
+  .price small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:4px}
+  .price-card ul{list-style:none;margin:20px 0 26px;color:var(--muted);font-size:15px}
+  .price-card li{padding-left:24px;position:relative;margin-bottom:8px}
+  .price-card li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:700}
+
+  .formwrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  form{display:grid;gap:14px}
+  input,textarea,select{width:100%;padding:13px 15px;border-radius:var(--radius);
+       background:rgba(12,12,14,.9);border:1px solid var(--line);color:var(--white);font:inherit}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red)}
+  input::placeholder,textarea::placeholder{color:#6d6d78}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
+  .consent input{width:16px;height:16px;flex:0 0 auto;margin-top:3px;accent-color:var(--red)}
+  .consent a{color:var(--red);text-decoration:underline}
+  .hp{position:absolute;left:-9999px}
+  .fside li{list-style:none;padding-left:26px;position:relative;color:var(--muted);margin-bottom:12px;font-size:15px}
+  .fside li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:700}
+
+  .contacts{background:var(--white);color:var(--black);border-top:4px solid var(--red)}
+  .contacts h2{color:var(--black)}
+  .contacts .lead{color:#55555f}
+  .cgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .ccard{background:#fff;border:1px solid #e0e0e6;border-radius:var(--radius);padding:20px;
+         transition:border-color .2s,box-shadow .2s;display:block}
+  a.ccard:hover{border-color:var(--red);box-shadow:0 8px 24px rgba(216,30,44,.12)}
+  .ccard span{display:block;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;
+              color:var(--red);margin-bottom:6px;font-weight:700}
+  .ccard b{font-size:15px;font-weight:600;word-break:break-word}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px;
+         display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a{color:var(--muted);text-decoration:underline}
+
+  @media(max-width:900px){ .formwrap{grid-template-columns:1fr;gap:28px} }
+  @media(max-width:860px){ .fgrid{grid-template-columns:1fr;gap:34px} .photo{max-width:380px} }
+  @media(max-width:720px){
+    .burger{display:block;order:3}
+    .nav ul{position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;
+            background:var(--panel);border-bottom:1px solid var(--line);display:none}
+    .nav ul.open{display:flex}
+    .nav ul li{padding:15px 22px;border-top:1px solid var(--line)}
+    .nav .btn{display:none}
+    .hero{padding:68px 0 58px}
+    .decor svg{display:none}
+    .guarantee{padding:26px}
+  }
+</style>
+</head>
+<body>
+
+<div class="decor" aria-hidden="true">
+  <svg class="d1" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2">
+    <circle cx="50" cy="34" r="18"/><path d="M14 92c0-20 16-32 36-32s36 12 36 32"/>
+  </svg>
+  <svg class="d2" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2">
+    <rect x="20" y="10" width="60" height="80" rx="3"/><path d="M32 32h36M32 46h36M32 60h24"/>
+  </svg>
+  <svg class="d3" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2">
+    <circle cx="44" cy="44" r="26"/><path d="M63 63l24 24"/>
+  </svg>
+  <svg class="d4" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2">
+    <path d="M12 88V54M36 88V34M60 88V62M84 88V20"/><path d="M8 92h88"/>
+  </svg>
+  <svg class="d5" viewBox="0 0 160 100" fill="none" stroke="#fff" stroke-width="2">
+    <circle cx="34" cy="30" r="14"/><path d="M8 78c0-16 12-26 26-26s26 10 26 26"/>
+    <circle cx="112" cy="30" r="14"/><path d="M86 78c0-16 12-26 26-26s26 10 26 26"/>
+  </svg>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <span class="word">Vel<span class="accent">tes</span></span>
+      <span class="sub">Talents &amp; Executive Search</span>
+    </a>
+    <button class="burger" aria-label="Меню">☰</button>
+    <ul id="menu">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#method">Метод</a></li>
+      <li><a href="#cases">Кейсы</a></li>
+      <li><a href="#founder">Основатель</a></li>
+      <li><a href="#pricing">Стоимость</a></li>
+      <li><a href="#request">Заявка</a></li>
+    </ul>
+    <a href="#request" class="btn sm">Обсудить задачу</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag">Кадры, которые приносят результат</span>
+      <h1>Закрываем управленческие и <span>сложные вакансии</span> — с оценкой в метриках, а не на интуиции</h1>
+      <p>Veltes — кадровое агентство, где подбор строится на глубинной оценке личности и мотивации кандидата. Профайлинг, запатентованные психологические тестирования, прозрачные критерии решения.</p>
+      <div class="btns">
+        <a href="#request" class="btn">Найти руководителя</a>
+        <a href="#cases" class="btn ghost">Смотреть кейсы</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>500+</b><span>успешно закрытых вакансий</span></div>
+    <div class="stat"><b>6 мес.</b><span>гарантия на замену сотрудника</span></div>
+    <div class="stat"><b>0,8</b><span>оклада — от этой суммы стоимость подбора</span></div>
+    <div class="stat"><b>Топ</b><span>управленцы и редкие специалисты</span></div>
+  </div>
+
+  <section id="services" class="wrap">
+    <div class="head">
+      <h2>Услуги</h2>
+      <p class="lead">Два направления: закрываем вакансии для бизнеса и помогаем специалистам выстроить карьерную траекторию.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="num">01</div><h3>Executive search</h3>
+        <p>Прямой поиск руководителей и управленцев: от линейного менеджмента до C-level. Работаем с закрытым рынком, а не только с откликами.</p>
+      </article>
+      <article class="card">
+        <div class="num">02</div><h3>Сложные вакансии</h3>
+        <p>Узкие специалисты, редкие компетенции, позиции с высокой ценой ошибки и вакансии, которые уже долго не закрываются.</p>
+      </article>
+      <article class="card">
+        <div class="num">03</div><h3>Профайлинг и тестирования</h3>
+        <p>Анализ личности и мотивации, верификация сведений, запатентованные психологические методики. Отчёт с выводами о рисках и зонах роста.</p>
+      </article>
+      <article class="card">
+        <div class="num">04</div><h3>Карьерное консультирование</h3>
+        <p>Для кандидатов: разбор резюме, стратегия поиска, подготовка к интервью, самопрезентация и переговоры о зарплате.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="guarantee">
+      <div class="big">6<span style="font-size:18px"> мес.</span></div>
+      <div>
+        <h3>Гарантия на замену сотрудника</h3>
+        <p>Если сотрудник уходит или не проходит испытательный срок в течение 6 месяцев после выхода, мы бесплатно подбираем замену на ту же позицию. Условия гарантии фиксируются в договоре.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="wrap" style="padding-top:0">
+    <div class="head">
+      <h2>Метод Veltes</h2>
+      <p class="lead">Каждое решение опирается на фиксируемые критерии. Вы видите, почему кандидат подходит и где находятся его ограничения.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="num">Шаг 1</div><h3>Профиль должности</h3>
+        <p>Разбираем задачи, команду, зону ответственности и критерии успеха на испытательный срок. Формируем измеримый профиль.</p>
+      </article>
+      <article class="card">
+        <div class="num">Шаг 2</div><h3>Глубокий поиск</h3>
+        <p>Прямой выход на целевых кандидатов в нужных компаниях и отраслях, включая тех, кто не находится в активном поиске.</p>
+      </article>
+      <article class="card">
+        <div class="num">Шаг 3</div><h3>Профайлинг и верификация</h3>
+        <p>Интервью с инструментами профайлинга и психологическое тестирование: мотивация, управленческий стиль, стрессоустойчивость, достоверность ответов.</p>
+      </article>
+      <article class="card">
+        <div class="num">Шаг 4</div><h3>Отчёт в метриках</h3>
+        <p>Сравнительная таблица финалистов по компетенциям и рискам. Рекомендации по адаптации и управлению новым сотрудником.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="cases" class="wrap" style="padding-top:0">
+    <div class="head">
+      <h2>Кейсы</h2>
+      <p class="lead">Примеры работы по обоим направлениям. Названия компаний не раскрываем, работаем под соглашением о конфиденциальности.</p>
+    </div>
+
+    <p class="subhead">Подбор персонала</p>
+    <div class="grid">
+      <article class="case">
+        <div class="role">Коммерческий директор</div>
+        <div class="sector">Производство · B2B</div>
+        <p>Позиция не закрывалась 7 месяцев силами внутреннего HR. Переписали профиль должности, вышли на кандидатов из смежной отрасли, где требуемый опыт встречается чаще.</p>
+        <div class="meta">
+          <div><span>Срок</span><b>5 недель</b></div>
+          <div><span>Финалистов</span><b>4</b></div>
+          <div><span>Работает</span><b>2 года</b></div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="role">Руководитель отдела продаж</div>
+        <div class="sector">Ритейл · сеть</div>
+        <p>Главный риск — текучесть на позиции. Профайлинг выявил у двух сильных на интервью кандидатов низкую устойчивость к рутине. Выбрали третьего, с другим управленческим профилем.</p>
+        <div class="meta">
+          <div><span>Срок</span><b>3 недели</b></div>
+          <div><span>Финалистов</span><b>3</b></div>
+          <div><span>Результат</span><b>Рост продаж</b></div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="role">Финансовый директор</div>
+        <div class="sector">Логистика</div>
+        <p>Закрытый поиск с полной конфиденциальностью: действующий сотрудник не должен был знать о замене. Все контакты велись напрямую, без публикации вакансии.</p>
+        <div class="meta">
+          <div><span>Срок</span><b>6 недель</b></div>
+          <div><span>Формат</span><b>Закрытый</b></div>
+          <div><span>Гарантия</span><b>Пройдена</b></div>
+        </div>
+      </article>
+    </div>
+
+    <p class="subhead" style="margin-top:44px">Карьерное консультирование</p>
+    <div class="grid">
+      <article class="review">
+        <p class="quote">«Я долгое время не работала в найме, не было понимания, какая должность мне подходит и куда применить накопленный опыт. Дарья структурировала мои навыки и помогла понять, в какой профессии я могу реализовать себя и какой карьерный трек возможен в перспективе. И самое главное — эта ниша идеально подошла под мои зарплатные ожидания».</p>
+        <p class="res"><b>Результат</b>Скорректировано резюме, даны советы по самопрезентации. Новое резюме начало привлекать больше внимания работодателей, конверсия ответов на отклик выросла в разы.</p>
+      </article>
+      <article class="review">
+        <p class="quote">«Огромная благодарность Дарье за проведённую карьерную консультацию. Вместо одного направления нашли пять: исправили ошибки в резюме, сориентировали на другие площадки для поиска работы, направили на развитие личного бренда и экспертности с выходом на рынок».</p>
+        <p class="res"><b>Результат</b>Сформирован план проработки навыков и выхода на рынок со своими услугами на первом этапе.</p>
+      </article>
+      <article class="review">
+        <p class="quote">«Дарья, спасибо большое сразу за два добра — консультацию по карьерному треку и обратную связь по резюме. Получила ответы на все интересующие вопросы от настоящего профессионала, кратко и по сути».</p>
+        <p class="res"><b>Результат</b>Определён карьерный трек, резюме доработано по итогам обратной связи.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="founder" class="founder">
+    <div class="wrap fgrid">
+      <div class="photo">
+        <img src="daria.jpg" alt="Дарья Чернова, основатель кадрового агентства Veltes">
+      </div>
+      <div>
+        <div class="fname">Дарья Чернова</div>
+        <div class="frole">Основатель Veltes</div>
+        <ul class="ftags">
+          <li>HR-эксперт</li><li>Психолог</li><li>Профайлер-верификатор</li><li>Карьерный консультант</li>
+        </ul>
+        <h2 style="font-size:clamp(22px,3vw,30px)">Экспертиза вместо интуиции</h2>
+        <p class="lead">Сочетание HR-практики, психологии и профайлинга даёт то, чего не даёт классический рекрутинг: понимание, как кандидат поведёт себя в реальных условиях — под давлением, в конфликте, при управлении командой.</p>
+        <p class="fquote">«Подбор руководителя — это управление риском. Моя задача сделать этот риск видимым и измеримым до того, как подписан оффер».</p>
+        <div class="btns" style="margin-top:26px">
+          <a href="#request" class="btn">Связаться с Дарьей</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="wrap">
+    <div class="head">
+      <h2>Стоимость</h2>
+      <p class="lead">Итоговая цена зависит от уровня позиции, сложности поиска и объёма оценки. Условия фиксируем в договоре до старта работ.</p>
+    </div>
+    <div class="grid">
+      <div class="price-card main">
+        <h3>Подбор персонала</h3>
+        <div class="price">от 0,8 оклада<small>за закрытие одной вакансии</small></div>
+        <ul>
+          <li>Профиль должности и критерии оценки</li>
+          <li>Прямой поиск кандидатов</li>
+          <li>Интервью с профайлингом</li>
+          <li>Психологическое тестирование</li>
+          <li>Сравнительный отчёт по финалистам</li>
+          <li>Гарантия замены 6 месяцев</li>
+        </ul>
+        <a href="#request" class="btn">Обсудить вакансию</a>
+      </div>
+      <div class="price-card">
+        <h3>Карьерное консультирование</h3>
+        <div class="price">от 3 000 ₽<small>за консультацию</small></div>
+        <ul>
+          <li>Разбор резюме и позиционирования</li>
+          <li>Стратегия поиска работы</li>
+          <li>Подготовка к собеседованию</li>
+          <li>Переговоры о зарплате</li>
+          <li>Рекомендации по развитию</li>
+        </ul>
+        <a href="#request" class="btn ghost">Записаться</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="request" class="wrap" style="padding-top:0">
+    <div class="head">
+      <h2>Оставить заявку</h2>
+      <p class="lead">Опишите задачу — свяжемся в течение рабочего дня и предложим план работы.</p>
+    </div>
+    <div class="formwrap">
+      <form name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html">
+        <input type="hidden" name="form-name" value="lead">
+        <p class="hp"><label>Не заполняйте: <input name="bot-field"></label></p>
+        <input name="name" placeholder="Ваше имя" required>
+        <input name="contact" placeholder="Телефон или Telegram" required>
+        <input name="company" placeholder="Компания (если подбор персонала)">
+        <select name="type">
+          <option>Подбор персонала</option>
+          <option>Карьерное консультирование</option>
+          <option>Профайлинг и оценка</option>
+          <option>Другое</option>
+        </select>
+        <textarea name="msg" rows="4" placeholder="Коротко о задаче: позиция, сроки, ключевые требования"></textarea>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>Согласен на обработку персональных данных в соответствии с <a href="/privacy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a></span>
+        </label>
+        <button class="btn" type="submit">Отправить заявку</button>
+      </form>
+      <ul class="fside">
+        <li>Бесплатная первичная консультация и оценка сложности вакансии</li>
+        <li>Гарантия замены сотрудника 6 месяцев по договору</li>
+        <li>Более 500 закрытых вакансий в разных отраслях</li>
+        <li>Полная конфиденциальность, в том числе при закрытом поиске</li>
+        <li>Отчёт по финалистам с метриками, а не субъективными впечатлениями</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contacts" class="contacts">
+    <div class="wrap">
+      <div class="head">
+        <h2>Контакты</h2>
+        <p class="lead">Напишите в Telegram, WhatsApp или на почту — обсудим задачу и формат работы.</p>
+      </div>
+      <div class="cgrid">
+        <a class="ccard" href="https://t.me/dari_hr111" target="_blank" rel="noopener">
+          <span>Telegram</span><b>@dari_hr111</b>
+        </a>
+        <div class="ccard"><span>Телефон</span><b>+7 (915) 007-35-68</b></div>
+        <a class="ccard" href="https://wa.me/79150073568" target="_blank" rel="noopener">
+          <span>WhatsApp</span><b>+7 (915) 007-35-68</b>
+        </a>
+        <a class="ccard" href="mailto:veltes.talents@yandex.ru">
+          <span>Почта</span><b>veltes.talents@yandex.ru</b>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Vel<span class="accent">tes</span> · Talents &amp; Executive Search</span>
+  <span><a href="/privacy.html">Политика обработки персональных данных</a></span>
+</footer>
+
+<script>
+  const menu = document.getElementById('menu');
+  document.querySelector('.burger').onclick = () => menu.classList.toggle('open');
+  menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+</script>
+</body>
+</html>
